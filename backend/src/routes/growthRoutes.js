@@ -13,8 +13,12 @@ import {
   getMentorshipOpportunities,
   getPerformanceInsights
 } from '../controllers/growthController.js';
+import { authMiddleware } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
+
+// Apply auth middleware to all routes
+router.use(authMiddleware);
 
 // Growth dashboard and overview
 router.get('/dashboard', getGrowthDashboard);

@@ -29,7 +29,9 @@ export const connectDB = async () => {
 
   } catch (error) {
     console.error('❌ MongoDB connection failed:', error.message);
-    process.exit(1);
+    console.log('⚠️  Server will continue without database connection');
+    console.log('🔧 Please check your MongoDB connection string');
+    // Don't exit - let server run without DB for now
   }
 };
 

@@ -17,7 +17,6 @@ const userSchema = new mongoose.Schema({
   email: {
     type: String,
     required: [true, 'Email is required'],
-    unique: true,
     lowercase: true,
     match: [
       /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
@@ -47,7 +46,6 @@ const userSchema = new mongoose.Schema({
   },
   employeeId: {
     type: String,
-    unique: true,
     sparse: true
   },
   avatar: {
@@ -124,8 +122,8 @@ userSchema.virtual('fullName').get(function() {
 });
 
 // Index for better query performance
-userSchema.index({ email: 1 });
-userSchema.index({ employeeId: 1 });
+userSchema.index({ email: 1 }, { unique: true });
+userSchema.index({ employeeId: 1 }, { unique: true, sparse: true });
 userSchema.index({ department: 1 });
 userSchema.index({ role: 1 });
 

@@ -11,9 +11,12 @@ import {
   createKnowledgePost,
   getMentorshipPrograms
 } from '../controllers/collaborationController.js';
-import { managerMiddleware } from '../middleware/authMiddleware.js';
+import { authMiddleware, managerMiddleware } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
+
+// Apply auth middleware to all routes
+router.use(authMiddleware);
 
 // Team network and collaboration
 router.get('/network', getTeamNetwork);

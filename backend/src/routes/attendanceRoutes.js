@@ -11,7 +11,7 @@ import {
   endBreak,
   bulkAttendanceImport
 } from '../controllers/attendanceController.js';
-import { managerMiddleware } from '../middleware/authMiddleware.js';
+import { authMiddleware, managerMiddleware } from '../middleware/authMiddleware.js';
 import { body } from 'express-validator';
 
 const router = express.Router();
@@ -21,6 +21,9 @@ const checkInValidation = [
   body('location.coordinates').optional().isArray().withMessage('Coordinates must be an array'),
   body('method').optional().isIn(['manual', 'biometric', 'qr-code', 'geofence']).withMessage('Invalid check-in method')
 ];
+
+// Apply auth middleware to all routes
+router.use(authMiddleware);
 
 // Routes
 router.post('/checkin', checkInValidation, checkIn);

@@ -8,9 +8,12 @@ import {
   getPayrollAnalytics,
   exportPayrollReport
 } from '../controllers/payrollController.js';
-import { managerMiddleware, adminMiddleware } from '../middleware/authMiddleware.js';
+import { authMiddleware, managerMiddleware, adminMiddleware } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
+
+// Apply auth middleware to all routes
+router.use(authMiddleware);
 
 // Routes
 router.get('/summary', getPayrollSummary);

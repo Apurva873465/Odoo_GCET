@@ -9,7 +9,7 @@ import {
   uploadEmployeeDocument,
   getEmployeeDocuments
 } from '../controllers/employeeController.js';
-import { managerMiddleware, adminMiddleware } from '../middleware/authMiddleware.js';
+import { authMiddleware, managerMiddleware, adminMiddleware } from '../middleware/authMiddleware.js';
 import multer from 'multer';
 import path from 'path';
 
@@ -43,6 +43,9 @@ const upload = multer({
     }
   }
 });
+
+// Apply auth middleware to all routes
+router.use(authMiddleware);
 
 // Routes
 router.get('/', getEmployees);
