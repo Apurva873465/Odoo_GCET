@@ -147,16 +147,16 @@ export default function PayrollPage() {
                   <DollarSign className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-4xl font-display font-bold bg-gradient-to-r from-indigo-300 to-cyan-300 bg-clip-text text-transparent">
+                  <h1 className="text-4xl font-display font-bold bg-gradient-to-r from-primary-300 to-cyber-300 bg-clip-text text-transparent">
                     Payroll Intelligence
                   </h1>
-                  <p className="text-slate-400 font-medium">Smart payroll management and insights</p>
+                  <p className="text-neural-400 font-medium">Smart payroll management and insights</p>
                 </div>
               </div>
               
               <div className="flex items-center space-x-4">
                 <motion.button 
-                  className="px-4 py-2 bg-slate-700/50 hover:bg-slate-600/50 text-slate-200 rounded-lg font-medium transition-colors duration-200 border border-slate-600/30 flex items-center space-x-2"
+                  className="px-4 py-2 bg-neural-700/50 hover:bg-neural-600/50 text-neural-200 rounded-lg font-medium transition-colors duration-200 border border-neural-600/30 flex items-center space-x-2"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={handleExport}
@@ -166,7 +166,7 @@ export default function PayrollPage() {
                 </motion.button>
                 
                 <motion.button 
-                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-medium transition-colors duration-200 flex items-center space-x-2"
+                  className="px-4 py-2 bg-primary-600 hover:bg-primary-500 text-white rounded-lg font-medium transition-colors duration-200 flex items-center space-x-2"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={handleRunPayroll}

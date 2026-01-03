@@ -171,10 +171,10 @@ export default function CollaborationPage() {
                 <Network className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-4xl font-display font-bold bg-gradient-to-r from-indigo-300 to-cyan-300 bg-clip-text text-transparent">
+                <h1 className="text-4xl font-display font-bold bg-gradient-to-r from-primary-300 to-cyber-300 bg-clip-text text-transparent">
                   Collaboration Hub
                 </h1>
-                <p className="text-slate-400 font-medium">Team dynamics and workplace culture insights</p>
+                <p className="text-neural-400 font-medium">Team dynamics and workplace culture insights</p>
               </div>
             </div>
           </motion.div>

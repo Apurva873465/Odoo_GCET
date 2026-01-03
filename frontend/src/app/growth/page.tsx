@@ -235,15 +235,15 @@ export default function GrowthPage() {
                   <GraduationCap className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-4xl font-display font-bold bg-gradient-to-r from-indigo-300 to-cyan-300 bg-clip-text text-transparent">
+                  <h1 className="text-4xl font-display font-bold bg-gradient-to-r from-primary-300 to-cyber-300 bg-clip-text text-transparent">
                     Growth & Learning
                   </h1>
-                  <p className="text-slate-400 font-medium">Accelerate your career development</p>
+                  <p className="text-neural-400 font-medium">Accelerate your career development</p>
                 </div>
               </div>
               
               <motion.button 
-                className="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-medium transition-colors duration-200 flex items-center space-x-2"
+                className="px-6 py-3 bg-primary-600 hover:bg-primary-500 text-white rounded-xl font-medium transition-colors duration-200 flex items-center space-x-2"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => alert('Browse courses functionality coming soon!')}

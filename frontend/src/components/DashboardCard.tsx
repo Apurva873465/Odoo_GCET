@@ -19,9 +19,9 @@ export default function DashboardCard({
   return (
     <motion.div
       className={`
-        relative bg-white/80 backdrop-blur-md border border-indigo-200/60 
-        rounded-2xl p-6 hover:border-indigo-300/80 transition-all duration-300
-        hover:shadow-xl hover:shadow-indigo-200/20 group
+        relative bg-neural-800/30 backdrop-blur-md border border-neural-600/30 
+        rounded-2xl p-6 hover:border-primary-500/40 transition-all duration-300
+        hover:shadow-xl hover:shadow-primary-500/20 group
         ${className}
       `}
       initial={{ opacity: 0, y: 40 }}
@@ -30,17 +30,17 @@ export default function DashboardCard({
       whileHover={{ y: -5 }}
     >
       {/* Subtle glow effect */}
-      <div className="absolute inset-0 bg-gradient-to-br from-indigo-100/30 to-cyan-100/30 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary-500/10 to-cyber-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       
       <div className="relative z-10">
-        <h3 className="text-lg font-display font-semibold text-slate-800 mb-4 group-hover:text-indigo-700 transition-colors">
+        <h3 className="text-lg font-display font-semibold text-neural-100 mb-4 group-hover:text-primary-300 transition-colors">
           {title}
         </h3>
         {children}
       </div>
       
       {/* Corner accent */}
-      <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-indigo-200/40 to-transparent rounded-tr-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-primary-500/20 to-transparent rounded-tr-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
     </motion.div>
   );
 }

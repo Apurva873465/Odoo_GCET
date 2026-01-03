@@ -41,8 +41,11 @@ export default function AnalyticsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchAnalyticsData();
-  }, []);
+    // Only fetch data if user is authenticated
+    if (user) {
+      fetchAnalyticsData();
+    }
+  }, [user]);
 
   const fetchAnalyticsData = async () => {
     try {
@@ -97,7 +100,7 @@ export default function AnalyticsPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
+      <div className="min-h-screen relative overflow-hidden">
       <AtmosphericBackground />
       <ParticleBackground />
       <Navigation />
@@ -112,32 +115,32 @@ export default function AnalyticsPage() {
           transition={{ duration: 0.8 }}
         >
           <div className="flex items-center space-x-4 mb-6">
-            <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-cyan-500 rounded-xl flex items-center justify-center">
+            <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-cyber-500 rounded-xl flex items-center justify-center">
               <BarChart3 className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-4xl font-display font-bold bg-gradient-to-r from-indigo-600 to-cyan-600 bg-clip-text text-transparent">
+              <h1 className="text-4xl font-display font-bold bg-gradient-to-r from-primary-300 to-cyber-300 bg-clip-text text-transparent">
                 Workforce Analytics
               </h1>
-              <p className="text-slate-600 font-medium">AI-powered insights and intelligence</p>
+              <p className="text-neural-400 font-medium">AI-powered insights and intelligence</p>
             </div>
           </div>
         </motion.div>
 
         {/* AI Insights Banner */}
         <motion.div 
-          className="mb-8 bg-gradient-to-r from-indigo-100/80 via-cyan-100/80 to-blue-100/80 border border-indigo-200 rounded-2xl p-6 backdrop-blur-sm"
+          className="mb-8 bg-gradient-to-r from-primary-500/10 via-cyber-500/10 to-accent-500/10 border border-primary-500/20 rounded-2xl p-6"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.2 }}
         >
           <div className="flex items-center space-x-4">
-            <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-cyan-500 rounded-xl flex items-center justify-center animate-pulse">
+            <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-cyber-500 rounded-xl flex items-center justify-center animate-pulse">
               <Brain className="w-6 h-6 text-white" />
             </div>
             <div className="flex-1">
-              <h3 className="text-lg font-semibold text-indigo-700 mb-1">AI Intelligence Summary</h3>
-              <p className="text-slate-700">
+              <h3 className="text-lg font-semibold text-primary-300 mb-1">AI Intelligence Summary</h3>
+              <p className="text-neural-300">
                 {loading ? 'Analyzing workforce data...' : 
                   `Your ${analytics?.totalEmployees || 0} person workforce is showing strong collaboration patterns with ${analytics?.engagementScore || 0}/10 engagement. 
                   ${user?.department || 'Your team'} productivity peaks detected between 9-11 AM. Consider flexible scheduling for optimal performance.`

@@ -44,8 +44,11 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchDashboardData();
-  }, []);
+    // Only fetch data if user is authenticated
+    if (user) {
+      fetchDashboardData();
+    }
+  }, [user]);
 
   const fetchDashboardData = async () => {
     try {
@@ -144,15 +147,15 @@ export default function Home() {
                 <Brain className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-4xl font-display font-bold bg-gradient-to-r from-indigo-600 to-cyan-600 bg-clip-text text-transparent">
+                <h1 className="text-4xl font-display font-bold bg-gradient-to-r from-primary-300 to-cyber-300 bg-clip-text text-transparent">
                   DayFlow
                 </h1>
-                <p className="text-slate-600 font-medium">Human-Centered Workforce Intelligence</p>
+                <p className="text-neural-400 font-medium">Human-Centered Workforce Intelligence</p>
               </div>
             </div>
             
             <motion.div 
-              className="text-slate-700"
+              className="text-neural-300"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
@@ -205,35 +208,35 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
           <DashboardCard title="AI Workforce Insights" delay={0.2}>
             <div className="space-y-4">
-              <div className="flex items-center justify-between p-3 bg-slate-50 rounded-lg border border-slate-200">
+              <div className="flex items-center justify-between p-3 bg-neural-700/30 rounded-lg border border-neural-600/20">
                 <div className="flex items-center space-x-3">
                   <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                  <span className="text-slate-700">Team Collaboration</span>
+                  <span className="text-neural-200">Team Collaboration</span>
                 </div>
-                <span className="text-green-600 font-semibold">Excellent</span>
+                <span className="text-green-400 font-semibold">Excellent</span>
               </div>
               
-              <div className="flex items-center justify-between p-3 bg-slate-50 rounded-lg border border-slate-200">
+              <div className="flex items-center justify-between p-3 bg-neural-700/30 rounded-lg border border-neural-600/20">
                 <div className="flex items-center space-x-3">
                   <div className="w-2 h-2 bg-yellow-500 rounded-full animate-pulse" />
-                  <span className="text-slate-700">Workload Balance</span>
+                  <span className="text-neural-200">Workload Balance</span>
                 </div>
-                <span className="text-yellow-600 font-semibold">Monitor</span>
+                <span className="text-yellow-400 font-semibold">Monitor</span>
               </div>
               
-              <div className="flex items-center justify-between p-3 bg-slate-50 rounded-lg border border-slate-200">
+              <div className="flex items-center justify-between p-3 bg-neural-700/30 rounded-lg border border-neural-600/20">
                 <div className="flex items-center space-x-3">
                   <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse" />
-                  <span className="text-slate-700">Growth Trajectory</span>
+                  <span className="text-neural-200">Growth Trajectory</span>
                 </div>
-                <span className="text-blue-600 font-semibold">Strong</span>
+                <span className="text-blue-400 font-semibold">Strong</span>
               </div>
               
               {user?.department && (
-                <div className="mt-4 p-3 bg-indigo-50 rounded-lg border border-indigo-200">
+                <div className="mt-4 p-3 bg-primary-500/10 rounded-lg border border-primary-500/20">
                   <div className="flex items-center space-x-2">
-                    <Brain className="w-4 h-4 text-indigo-600" />
-                    <span className="text-sm text-indigo-700">
+                    <Brain className="w-4 h-4 text-primary-400" />
+                    <span className="text-sm text-primary-300">
                       {user.department} team performing above average
                     </span>
                   </div>
@@ -245,28 +248,28 @@ export default function Home() {
           <DashboardCard title="Today's Attendance Flow" delay={0.3}>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-slate-600">Check-ins</span>
-                <span className="text-2xl font-bold text-indigo-600">
+                <span className="text-neural-400">Check-ins</span>
+                <span className="text-2xl font-bold text-primary-400">
                   {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : metrics?.checkIns || 0}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-600">On Leave</span>
-                <span className="text-2xl font-bold text-orange-600">
+                <span className="text-neural-400">On Leave</span>
+                <span className="text-2xl font-bold text-accent-400">
                   {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : metrics?.onLeave || 0}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-600">Remote</span>
-                <span className="text-2xl font-bold text-cyan-600">
+                <span className="text-neural-400">Remote</span>
+                <span className="text-2xl font-bold text-cyber-400">
                   {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : metrics?.remote || 0}
                 </span>
               </div>
               
-              <div className="mt-4 p-3 bg-indigo-50 rounded-lg border border-indigo-200">
+              <div className="mt-4 p-3 bg-primary-500/10 rounded-lg border border-primary-500/20">
                 <div className="flex items-center space-x-2">
-                  <Clock className="w-4 h-4 text-indigo-600" />
-                  <span className="text-sm text-indigo-700">Peak hours: 9-11 AM</span>
+                  <Clock className="w-4 h-4 text-primary-400" />
+                  <span className="text-sm text-primary-300">Peak hours: 9-11 AM</span>
                 </div>
               </div>
             </div>
@@ -274,28 +277,28 @@ export default function Home() {
 
           <DashboardCard title="Growth & Learning Hub" delay={0.4}>
             <div className="space-y-4">
-              <div className="flex items-center space-x-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
-                <Target className="w-5 h-5 text-orange-600" />
+              <div className="flex items-center space-x-3 p-3 bg-neural-700/30 rounded-lg border border-neural-600/20">
+                <Target className="w-5 h-5 text-accent-400" />
                 <div>
-                  <p className="text-slate-800 font-medium">Skills Assessment</p>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-neural-200 font-medium">Skills Assessment</p>
+                  <p className="text-sm text-neural-400">
                     {loading ? 'Loading...' : `${Math.floor((metrics?.totalEmployees || 0) * 0.06)} employees completing`}
                   </p>
                 </div>
               </div>
               
-              <div className="flex items-center space-x-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
-                <Zap className="w-5 h-5 text-cyan-600" />
+              <div className="flex items-center space-x-3 p-3 bg-neural-700/30 rounded-lg border border-neural-600/20">
+                <Zap className="w-5 h-5 text-cyber-400" />
                 <div>
-                  <p className="text-slate-800 font-medium">Career Pathways</p>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-neural-200 font-medium">Career Pathways</p>
+                  <p className="text-sm text-neural-400">
                     {loading ? 'Loading...' : `${Math.floor((metrics?.totalEmployees || 0) * 0.03)} promotion tracks active`}
                   </p>
                 </div>
               </div>
               
-              <div className="mt-4 p-3 bg-gradient-to-r from-orange-50 to-cyan-50 rounded-lg border border-orange-200">
-                <p className="text-sm text-orange-700 font-medium">
+              <div className="mt-4 p-3 bg-gradient-to-r from-accent-500/10 to-cyber-500/10 rounded-lg border border-accent-500/20">
+                <p className="text-sm text-accent-300 font-medium">
                   🎯 Next milestone: Q1 {user?.department || 'Leadership'} Training
                 </p>
               </div>
@@ -312,7 +315,7 @@ export default function Home() {
         >
           <motion.button 
             onClick={handleAddEmployee}
-            className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium transition-colors duration-200 flex items-center space-x-2 shadow-lg hover:shadow-xl"
+            className="px-6 py-3 bg-primary-600 hover:bg-primary-500 text-white rounded-xl font-medium transition-colors duration-200 flex items-center space-x-2 shadow-lg hover:shadow-xl"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -322,7 +325,7 @@ export default function Home() {
           
           <motion.button 
             onClick={handleGenerateReport}
-            className="px-6 py-3 bg-white hover:bg-slate-50 text-slate-700 rounded-xl font-medium transition-colors duration-200 border border-slate-300 hover:border-slate-400 flex items-center space-x-2 shadow-lg hover:shadow-xl"
+            className="px-6 py-3 bg-neural-700/50 hover:bg-neural-600/50 text-neural-200 rounded-xl font-medium transition-colors duration-200 border border-neural-600/30 hover:border-neural-500/50 flex items-center space-x-2 shadow-lg hover:shadow-xl"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -332,7 +335,7 @@ export default function Home() {
           
           <motion.button 
             onClick={handleScheduleReview}
-            className="px-6 py-3 bg-white hover:bg-slate-50 text-slate-700 rounded-xl font-medium transition-colors duration-200 border border-slate-300 hover:border-slate-400 flex items-center space-x-2 shadow-lg hover:shadow-xl"
+            className="px-6 py-3 bg-neural-700/50 hover:bg-neural-600/50 text-neural-200 rounded-xl font-medium transition-colors duration-200 border border-neural-600/30 hover:border-neural-500/50 flex items-center space-x-2 shadow-lg hover:shadow-xl"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
