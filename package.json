@@ -1,17 +1,53 @@
 {
   "name": "dayflow",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Human-Centered Workforce Intelligence Platform - AI-powered HR analytics and automation for modern teams",
   "private": true,
+  "keywords": [
+    "hr",
+    "workforce intelligence",
+    "ai",
+    "analytics",
+    "employee management",
+    "human resources",
+    "predictive analytics",
+    "next.js",
+    "react",
+    "typescript"
+  ],
+  "author": "DayFlow Team",
+  "license": "MIT",
+  "homepage": "https://dayflow.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dayflow/dayflow.git"
+  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm start",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "deploy": "node deploy.js",
+    "deploy:backend": "cd backend && railway up",
+    "deploy:frontend": "cd frontend && vercel --prod",
+    "seed:demo": "cd backend && node src/utils/seedDemo.js",
+    "seed:production": "cd backend && NODE_ENV=production node src/utils/seedDemo.js",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test",
+    "lint": "npm run lint:backend && npm run lint:frontend",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint",
+    "clean": "rm -rf .next out node_modules/.cache && cd backend && rm -rf node_modules/.cache && cd ../frontend && rm -rf .next out node_modules/.cache"
   },
   "dependencies": {
-    "next": "16.1.1",
-    "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "concurrently": "^8.2.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -23,5 +59,9 @@
     "eslint-config-next": "16.1.1",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
   }
 }
